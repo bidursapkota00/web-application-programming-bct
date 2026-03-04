@@ -8,16 +8,17 @@
 
 1. [Full-Stack Development](#61-full-stack-development)
 2. [Testing and QA](#62-testing-and-qa)
+3. [DevOps, CI/CD](#63-devops-cicd)
+4. [Progressive Web Apps](#64-progressive-web-apps)
+5. [6.5 Responsive Design & Usability](#65-responsive-design--usability)
 
 ---
 
-## 6.1 Full-Stack Development
+### 6.1 Full-Stack Development
 
 Full-stack development refers to the practice of working on both the frontend (client-side) and backend (server-side) of web applications. A full-stack developer understands how all parts of a web application work together and can contribute to any layer of the technology stack.
 
----
-
-### 6.1.1 Understanding Full-Stack Architecture
+#### 6.1.1 Understanding Full-Stack Architecture
 
 #### What is Full-Stack Development?
 
@@ -77,7 +78,7 @@ Full-stack developers are valuable because they can see the big picture and unde
 
 ---
 
-### 6.1.2 Frontend-Backend Integration
+#### 6.1.2 Frontend-Backend Integration
 
 #### How Frontend and Backend Communicate
 
@@ -158,7 +159,7 @@ When no data is available, the frontend displays appropriate empty state message
 
 ---
 
-### 6.1.3 Build Pipeline
+#### 6.1.3 Build Pipeline
 
 #### What is a Build Pipeline?
 
@@ -252,7 +253,7 @@ Applications typically have multiple environments:
 
 ---
 
-### 6.1.4 API Integration
+#### 6.1.4 API Integration
 
 #### What is API Integration?
 
@@ -328,152 +329,11 @@ def get_weather(request):
 
 ---
 
-### 6.1.5 Frontend-Backend Data Flow
-
-#### Complete Data Flow Example
-
-Consider a user submitting a form to create a new account:
-
-**Step 1: User Interaction**
-
-User fills out the registration form and clicks "Submit."
-
-**Step 2: Frontend Validation**
-
-Frontend validates the input (email format, password strength) and provides immediate feedback.
-
-**Step 3: API Request**
-
-Frontend sends a POST request to the backend API with the form data.
-
-**Step 4: Backend Validation**
-
-Backend validates the data again (never trust frontend validation alone).
-
-**Step 5: Business Logic**
-
-Backend processes the registration: checks if email exists, hashes password, creates user record.
-
-**Step 6: Database Operation**
-
-Backend saves the new user to the database.
-
-**Step 7: Response**
-
-Backend sends a response indicating success or failure.
-
-**Step 8: UI Update**
-
-Frontend receives the response and updates the UI (shows success message or error).
-
-#### State Management
-
-Modern frontend applications manage complex state:
-
-**Local Component State**
-
-Data specific to a single component (form input values, toggle states).
-
-**Global Application State**
-
-Data shared across multiple components (user authentication status, shopping cart).
-
-**Server State**
-
-Data fetched from the backend that needs to be synchronized with the server.
-
-State management libraries (Redux, Vuex, Zustand) help manage complex application state.
-
----
-
-### 6.1.6 Modern Full-Stack Architecture Patterns
-
-#### Monolithic Architecture
-
-In a monolithic architecture, the frontend and backend are part of the same application.
-
-**Advantages:**
-
-- Simple to develop and deploy
-- Easy to debug
-- Single codebase
-
-**Disadvantages:**
-
-- Harder to scale specific components
-- Technology choices affect entire application
-- Large codebases become difficult to manage
-
-**Example:** Traditional Django application with templates
-
-#### Decoupled Architecture
-
-Frontend and backend are separate applications that communicate via APIs.
-
-**Advantages:**
-
-- Independent development and deployment
-- Technology flexibility
-- Better scalability
-- Multiple client support
-
-**Disadvantages:**
-
-- More complex infrastructure
-- API design and maintenance
-- Cross-origin considerations (CORS)
-
-**Example:** React frontend with Django REST API backend
-
-#### Microservices Architecture
-
-The backend is divided into multiple small, independent services.
-
-**Advantages:**
-
-- Highly scalable
-- Technology diversity
-- Independent deployment
-- Fault isolation
-
-**Disadvantages:**
-
-- Complex infrastructure
-- Network latency
-- Data consistency challenges
-- Operational overhead
-
-**Example:** Separate services for users, orders, payments, each with its own database
-
-#### Serverless Architecture
-
-Backend logic runs in cloud functions that execute on demand.
-
-**Advantages:**
-
-- No server management
-- Automatic scaling
-- Pay-per-execution pricing
-- Focus on code, not infrastructure
-
-**Disadvantages:**
-
-- Cold start latency
-- Vendor lock-in
-- Limited execution time
-- Stateless nature
-
-**Example:** AWS Lambda functions triggered by API Gateway
-
----
-
-## 6.2 Testing and QA
+### 6.2 Testing and QA
 
 Testing is the process of evaluating software to ensure it meets requirements and works correctly. Quality Assurance (QA) is the broader discipline of preventing defects through planned and systematic activities. Together, they ensure that software is reliable, functional, and meets user expectations.
 
----
-
-### 6.2.1 Why Testing Matters
+#### 6.2.1 Why Testing Matters
 
 #### The Cost of Bugs
 
@@ -521,16 +381,7 @@ Testing can be categorized by what is being tested, how it is tested, and when i
 
 The testing pyramid is a widely-used model that suggests having more unit tests, fewer integration tests, and even fewer end-to-end tests.
 
-```
-        /\
-       /  \
-      / E2E \        (Few, Slow, Expensive)
-     /--------\
-    /Integration\    (Some, Medium)
-   /--------------\
-  /   Unit Tests   \  (Many, Fast, Cheap)
- /------------------\
-```
+![Test Pyramid](/images/unit-6/test_pyramid.webp)
 
 **Unit Tests (Base)**
 
@@ -552,7 +403,7 @@ The testing pyramid is a widely-used model that suggests having more unit tests,
 
 ---
 
-### 6.2.3 Unit Testing
+#### 6.2.3 Unit Testing
 
 #### What is Unit Testing?
 
@@ -635,7 +486,7 @@ class ProductModelTest(TestCase):
 
 ---
 
-### 6.2.4 Integration Testing
+#### 6.2.4 Integration Testing
 
 #### What is Integration Testing?
 
@@ -778,10 +629,10 @@ JavaScript-based testing framework designed specifically for web applications. R
 
 Node.js library for controlling Chrome/Chromium. Good for headless testing.
 
-#### Basic UI Test Example (Conceptual)
+#### Basic UI Test Example
 
 ```python
-# A conceptual UI test using Selenium
+# UI test using Selenium
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 
@@ -826,7 +677,7 @@ Reset application state before each test.
 
 ---
 
-### 6.2.6 Other Testing Types
+#### 6.2.6 Other Testing Types
 
 #### Functional Testing
 
@@ -874,7 +725,7 @@ Testing that the application is usable by people with disabilities:
 
 ---
 
-### 6.2.7 Test Automation
+#### 6.2.7 Test Automation
 
 #### What is Test Automation?
 
@@ -956,7 +807,7 @@ Human judgment is required for assessing user experience.
 
 ---
 
-### 6.2.8 Test-Driven Development (TDD)
+#### 6.2.8 Test-Driven Development (TDD)
 
 #### What is TDD?
 
@@ -1024,7 +875,7 @@ def calculate_tax(amount, rate):
 
 ---
 
-### 6.2.9 Quality Assurance (QA)
+#### 6.2.9 Quality Assurance (QA)
 
 #### What is QA?
 
@@ -1098,7 +949,7 @@ Code reviews are a critical QA practice where developers examine each other's co
 
 ---
 
-### 6.2.10 Testing Best Practices
+#### 6.2.10 Testing Best Practices
 
 #### Write Tests First (or Early)
 
@@ -1148,13 +999,13 @@ Run tests after every change. Automated CI/CD pipelines should run tests on ever
 
 ---
 
-## 6.3 DevOps, Continuous Integration (CI) and Continuous Delivery (CD)
+### 6.3 DevOps, CI/CD
 
 DevOps is a set of practices that combines software development (Dev) and IT operations (Ops). It aims to shorten the development lifecycle and deliver high-quality software continuously. DevOps emphasizes collaboration, automation, and monitoring at all stages of software development, from design through deployment and maintenance.
 
 ---
 
-### 6.3.1 Understanding DevOps
+#### 6.3.1 Understanding DevOps
 
 #### What is DevOps?
 
@@ -1222,7 +1073,7 @@ DevOps embraces experimentation and accepts that failures will occur. Small, fre
 
 ---
 
-### 6.3.2 Continuous Integration (CI)
+#### 6.3.2 Continuous Integration (CI)
 
 #### What is Continuous Integration?
 
@@ -1298,7 +1149,7 @@ Every build should include comprehensive automated tests. A build that compiles 
 
 ---
 
-### 6.3.3 Continuous Delivery (CD)
+#### 6.3.3 Continuous Delivery (CD)
 
 #### What is Continuous Delivery?
 
@@ -1387,7 +1238,7 @@ Changes reach users quickly, enabling rapid learning. A/B testing and experiment
 
 ---
 
-### 6.3.4 CI/CD Pipelines
+#### 6.3.4 CI/CD Pipelines
 
 #### What is a Pipeline?
 
@@ -1423,7 +1274,7 @@ Pipelines use environment variables for configuration. Secrets like API keys are
 
 ---
 
-### 6.3.5 GitHub Actions
+#### 6.3.5 GitHub Actions
 
 #### What is GitHub Actions?
 
@@ -1511,7 +1362,7 @@ Test code against multiple versions of dependencies. A single workflow can test 
 
 ---
 
-### 6.3.6 Introduction to Docker
+#### 6.3.6 Introduction to Docker
 
 #### What is Docker?
 
@@ -1612,7 +1463,7 @@ Each line in the Dockerfile creates a layer:
 
 ---
 
-### 6.3.7 Deployment Workflows
+#### 6.3.7 Deployment Workflows
 
 #### Development to Production Pipeline
 
@@ -1679,13 +1530,13 @@ Alerts notify teams of problems before users are affected. Effective alerts are 
 
 ---
 
-## 6.4 Progressive Web Apps (PWAs)
+### 6.4 Progressive Web Apps
 
 Progressive Web Apps are web applications that use modern web technologies to deliver app-like experiences to users. PWAs combine the reach of the web with the capabilities of native applications. They can work offline, send push notifications, and be installed on the user's device.
 
 ---
 
-### 6.4.1 Understanding Progressive Web Apps
+#### 6.4.1 Understanding Progressive Web Apps
 
 #### What is a PWA?
 
@@ -1752,7 +1603,7 @@ PWAs bridge the gap between web and native, offering many native-like features w
 
 ---
 
-### 6.4.2 Service Workers
+#### 6.4.2 Service Workers
 
 #### What is a Service Worker?
 
@@ -1808,7 +1659,7 @@ Service workers provide fine-grained control over caching. Developers choose wha
 
 ---
 
-### 6.4.3 Caching Strategies
+#### 6.4.3 Caching Strategies
 
 #### Why Caching Matters
 
@@ -1876,7 +1727,7 @@ In network-only strategy, every request goes to the network. No caching is invol
 
 ---
 
-### 6.4.4 Offline-First Approach
+#### 6.4.4 Offline-First Approach
 
 #### What is Offline-First?
 
@@ -1940,7 +1791,7 @@ Background sync defers network requests until connectivity is restored. User act
 
 ---
 
-### 6.4.5 Web App Manifest
+#### 6.4.5 Web App Manifest
 
 #### What is a Web App Manifest?
 
@@ -2026,7 +1877,7 @@ The browser reads the manifest and uses it to configure the installed app. The m
 
 ---
 
-### 6.4.6 PWA Installation
+#### 6.4.6 PWA Installation
 
 #### The Install Prompt
 
@@ -2064,7 +1915,7 @@ The installed app is kept updated automatically through service worker updates.
 
 ---
 
-### 6.4.7 Responsive Design
+#### 6.4.7 Responsive Design
 
 #### What is Responsive Design?
 
@@ -2123,7 +1974,7 @@ Without this tag, mobile browsers may render pages at desktop widths and scale d
 
 ---
 
-### 6.4.8 Usability Considerations
+#### 6.4.8 Usability Considerations
 
 #### What is Usability?
 
@@ -2209,68 +2060,13 @@ Surveys and ratings measure subjective satisfaction. The System Usability Scale 
 
 ---
 
-### Summary
-
-This chapter covered fundamental concepts for full-stack development, quality assurance, DevOps practices, and modern web technologies:
-
-**Section 6.1 - Full-Stack Development:**
-
-- **Full-Stack Architecture**: Understanding frontend, backend, database, and infrastructure layers.
-- **Frontend-Backend Integration**: How client and server communicate through APIs using REST and JSON.
-- **Build Pipeline**: Automated processes that transform code into deployable applications, including transpilation, bundling, and minification.
-- **API Integration**: Connecting applications with first-party, third-party, and public APIs.
-- **Data Flow**: Complete journey of data from user interaction through API, backend processing, database, and back to the UI.
-- **Architecture Patterns**: Monolithic, decoupled, microservices, and serverless architectures.
-
-**Section 6.2 - Testing and QA:**
-
-- **Testing Importance**: Bugs found late are exponentially more expensive to fix.
-- **Testing Pyramid**: Many unit tests, fewer integration tests, minimal E2E tests.
-- **Unit Testing**: Testing individual components in isolation with the AAA pattern.
-- **Integration Testing**: Testing how components work together, including database and API interactions.
-- **UI Testing**: End-to-end testing from the user's perspective using browser automation.
-- **Test Automation**: Automating repetitive tests for speed, consistency, and continuous integration.
-- **TDD**: Writing tests before code using the Red-Green-Refactor cycle.
-- **Quality Assurance**: Preventing defects through processes, reviews, and standards.
-
-**Section 6.3 - DevOps and CI/CD:**
-
-- **DevOps Culture**: Breaking down silos between development and operations for faster, more reliable delivery.
-- **DevOps Lifecycle**: Plan, develop, build, test, release, deploy, operate, and monitor in a continuous loop.
-- **Continuous Integration**: Frequently integrating code into a shared repository with automated builds and tests.
-- **Continuous Delivery/Deployment**: Ensuring code is always deployable with automated pipelines to production.
-- **CI/CD Pipelines**: Automated workflows with stages for building, testing, and deploying code.
-- **GitHub Actions**: Workflows, events, jobs, steps, and actions for automating software development.
-- **Docker**: Containers that package applications with dependencies for consistent deployment across environments.
-- **Deployment Strategies**: Rolling, blue-green, canary deployments, and feature flags for safe releases.
-- **Infrastructure as Code**: Managing infrastructure through version-controlled configuration files.
-- **Monitoring and Observability**: Logging, metrics, tracing, and alerting for production health.
-
-**Section 6.4 - Progressive Web Apps and Responsive Design:**
-
-- **PWA Characteristics**: Progressive, responsive, connectivity-independent, app-like, installable, and linkable.
-- **Service Workers**: Background scripts that enable offline functionality, caching, and push notifications.
-- **Caching Strategies**: Cache-first, network-first, stale-while-revalidate, cache-only, and network-only approaches.
-- **Offline-First Design**: Building applications that work offline by default and enhance when connected.
-- **Web App Manifest**: JSON configuration file that defines app metadata, icons, display mode, and installation behavior.
-- **PWA Installation**: Criteria for install prompts and customizing the installation experience.
-- **Responsive Design**: Fluid grids, flexible images, and media queries for adapting to all screen sizes.
-- **Mobile-First Approach**: Starting with mobile layouts and progressively enhancing for larger screens.
-- **Usability Principles**: Visibility, feedback, consistency, error prevention, and accessibility.
-- **Touch-Friendly Design**: Adequate touch targets, intuitive gestures, and alternatives to hover states.
-- **Performance and Usability**: Perceived performance, loading indicators, and smooth animations.
-
-Modern web development requires understanding not just how to write code, but how to test it, deploy it reliably, and create experiences that work for all users across all devices and network conditions.
-
----
-
-## 6.5 Responsive Design & Usability
+### 6.5 Responsive Design & Usability
 
 Responsive design and usability are two interconnected disciplines that ensure web applications work effectively for all users, regardless of their device, screen size, or abilities. Responsive design focuses on adapting the visual presentation of content across different screen dimensions, while usability ensures that users can accomplish their goals efficiently and satisfactorily. Together, these practices create web experiences that are accessible, intuitive, and enjoyable.
 
 ---
 
-### 6.5.1 Understanding Responsive Design
+#### 6.5.1 Understanding Responsive Design
 
 #### What is Responsive Design?
 
@@ -2320,7 +2116,7 @@ When the browser evaluates a media query and finds that it matches the current c
 
 ---
 
-### 6.5.2 The Mobile-First Approach
+#### 6.5.2 The Mobile-First Approach
 
 #### What is Mobile-First Design?
 
@@ -2384,7 +2180,7 @@ Consider a navigation menu: the mobile-first approach might start with a collaps
 
 ---
 
-### 6.5.3 Breakpoints
+#### 6.5.3 Breakpoints
 
 #### What are Breakpoints?
 
@@ -2451,7 +2247,7 @@ Breakpoints are most effective when they mark significant layout changes rather 
 
 ---
 
-### 6.5.4 Responsive Typography
+#### 6.5.4 Responsive Typography
 
 #### The Importance of Typography in Responsive Design
 
@@ -2506,7 +2302,7 @@ h1 {
 
 ---
 
-### 6.5.5 Responsive Images and Media
+#### 6.5.5 Responsive Images and Media
 
 #### The Challenge of Images in Responsive Design
 
@@ -2552,7 +2348,7 @@ The intrinsic ratio technique uses padding to maintain aspect ratios for embedde
 
 ---
 
-### 6.5.6 User Experience (UX) Fundamentals
+#### 6.5.6 User Experience (UX) Fundamentals
 
 #### What is User Experience?
 
@@ -2602,7 +2398,7 @@ Satisfaction is subjective and varies between users. Different user segments may
 
 ---
 
-### 6.5.7 Navigation Design for Responsive Interfaces
+#### 6.5.7 Navigation Design for Responsive Interfaces
 
 #### The Importance of Navigation
 
@@ -2656,7 +2452,7 @@ Navigation must be accessible to users with disabilities. Keyboard navigation sh
 
 ---
 
-### 6.5.8 Touch Interaction Design
+#### 6.5.8 Touch Interaction Design
 
 #### Understanding Touch Interfaces
 
@@ -2704,7 +2500,7 @@ Provide visual feedback during gestures. As users drag an element, it should mov
 
 ---
 
-### 6.5.9 Forms and Input Design for Mobile
+#### 6.5.9 Forms and Input Design for Mobile
 
 #### The Challenge of Mobile Forms
 
@@ -2751,7 +2547,7 @@ Avoid relying solely on color to indicate errors. Users with color vision defici
 
 ---
 
-### 6.5.10 Performance and Usability
+#### 6.5.10 Performance and Usability
 
 #### The Connection Between Performance and User Experience
 
@@ -2817,7 +2613,7 @@ Progressive loading presents content incrementally as it becomes available rathe
 
 ---
 
-### 6.5.11 Accessibility in Responsive Design
+#### 6.5.11 Accessibility in Responsive Design
 
 #### What is Web Accessibility?
 
@@ -2863,7 +2659,7 @@ Gesture-based interactions should have alternatives. Not all users can perform c
 
 ---
 
-### 6.5.12 Testing Responsive Designs
+#### 6.5.12 Testing Responsive Designs
 
 #### Why Testing Matters
 
@@ -2909,7 +2705,7 @@ Manual testing includes keyboard navigation testing, zoom testing, and screen re
 
 ---
 
-### 6.5.13 Responsive Design Frameworks and Tools
+#### 6.5.13 Responsive Design Frameworks and Tools
 
 #### CSS Frameworks for Responsive Design
 
@@ -2943,95 +2739,7 @@ Typography scales, spacing systems, and color schemes can all use custom propert
 
 ---
 
-### 6.5.14 Future Trends in Responsive Design
-
-#### Container Queries
-
-Container queries are a significant evolution in responsive design. While media queries respond to viewport size, container queries respond to the size of the element's container. This enables truly modular components that adapt based on available space rather than overall screen size.
-
-Container queries are particularly valuable for component-based development. A card component using container queries can adapt its layout whether placed in a narrow sidebar or a wide content area. The component doesn't need to know about the overall page layout.
-
-#### The :has() Selector
-
-The CSS :has() selector enables parent selection based on child elements. This capability, long desired by web developers, allows styles to change based on what an element contains. Combined with responsive techniques, :has() enables sophisticated layouts that adapt to content as well as viewport.
-
-#### Variable Fonts and Responsive Typography
-
-Variable fonts contain multiple font variations (weight, width, slant) in a single file. This enables smooth scaling of typographic weight and width in responsive designs. Rather than jumping between discrete font weights at breakpoints, typography can smoothly adapt across viewport sizes.
-
-#### Logical Properties
-
-CSS logical properties define styles based on writing direction rather than physical direction. Instead of margin-left, logical properties use margin-inline-start, which adapts based on language direction. This improves internationalization of responsive designs.
-
-#### Adaptive Design and Personalization
-
-Beyond responding to device characteristics, future web experiences may adapt to individual user preferences and contexts. User preference media queries already enable respecting system-level preferences for color scheme and motion. Future capabilities may extend personalization further.
-
----
-
-### Summary of Section 6.5
-
-This section covered the essential concepts and practices for creating web experiences that work effectively across all devices and for all users:
-
-**Responsive Design Foundations:**
-
-- Responsive web design uses fluid grids, flexible images, and media queries to create layouts that adapt to any screen size.
-- Modern responsive design recognizes the diversity of devices accessing the web and provides consistent experiences across all of them.
-- The core principles ensure content is always accessible and usable regardless of viewport dimensions.
-
-**Mobile-First Approach:**
-
-- Mobile-first design starts with mobile layouts and progressively enhances for larger screens.
-- This approach improves performance, forces content prioritization, and reflects the reality of mobile-dominant web usage.
-- CSS implementation uses min-width media queries to add complexity rather than max-width queries to remove it.
-
-**Breakpoints:**
-
-- Breakpoints define where layouts change to accommodate different screen sizes.
-- While common breakpoint values exist (576px, 768px, 992px, 1200px), content-based breakpoints create more thoughtful designs.
-- Fewer, well-chosen breakpoints are preferable to many arbitrary breakpoints.
-
-**Typography, Images, and Media:**
-
-- Responsive typography maintains readability through appropriate sizing, line lengths, and spacing across all screen sizes.
-- Responsive image techniques serve appropriately sized images to different devices, improving performance.
-- Fluid typography using viewport units and clamp() provides smooth scaling without breakpoints.
-
-**User Experience Principles:**
-
-- Good UX encompasses learnability, efficiency, memorability, error handling, and satisfaction.
-- Responsive UX considers how each screen size affects the user's ability to accomplish goals.
-- Consistent experiences across devices maintain user familiarity while adapting to device constraints.
-
-**Navigation and Interaction:**
-
-- Navigation patterns must adapt between desktop (navigation bars) and mobile (hamburger menus, bottom navigation).
-- Touch interaction requires larger touch targets (44px minimum), gesture support, and alternatives to hover states.
-- Mobile forms benefit from reduced field counts, appropriate input types, and inline validation.
-
-**Performance:**
-
-- Performance is integral to user experience, particularly on mobile devices.
-- Key metrics include First Contentful Paint, Largest Contentful Paint, Cumulative Layout Shift, and input delay.
-- Perceived performance can be improved through skeleton screens, optimistic updates, and progressive loading.
-
-**Accessibility:**
-
-- Accessible design ensures usability for people with visual, hearing, motor, and cognitive impairments.
-- Screen reader compatibility requires semantic HTML and appropriate ARIA attributes.
-- Keyboard navigation, color contrast, and touch target sizing are essential accessibility considerations.
-
-**Testing:**
-
-- Responsive designs require testing across multiple browsers, devices, and viewport sizes.
-- Testing should include automated tools, manual testing, and verification at breakpoint boundaries.
-- Accessibility testing combines automated scanning with manual keyboard and screen reader testing.
-
-Responsive design and usability together ensure that web applications provide excellent experiences regardless of how users access them. These disciplines continue evolving as new devices, technologies, and user expectations emerge.
-
----
-
-## Chapter 6: Examination Questions
+## Questions
 
 The following questions are designed for bachelor-level students. Each question carries 7 marks.
 
