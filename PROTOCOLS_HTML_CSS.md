@@ -125,7 +125,6 @@ World Wide Web (WWW), commonly known as the Web, is an **information system enab
 **Evolution of Web Architecture**
 
 - **Monolithic Architecture:**
-
   - The entire application (UI, business logic, data access) is built as a single, unified code base.
   - Easy to develop initially, simple to deploy, easier debugging.
   - Hard to scale (must scale the whole app, not just bottlenecks),
@@ -133,7 +132,6 @@ World Wide Web (WWW), commonly known as the Web, is an **information system enab
   - Example: Wordpress CMS
 
 - **Microservices:**
-
   - Breaking the application into small, independent services that communicate via APIs (REST or gRPC). Each service can have its own database and technology stack.
   - Highly scalable, fault-tolerant (if one service fails, the app survives)
   - Enables independent teams to work on different features.
@@ -141,7 +139,6 @@ World Wide Web (WWW), commonly known as the Web, is an **information system enab
   - Example: Netflix, Amazon
 
 - **Event-Driven Architecture (EDA):**
-
   - Services do not call each other directly (coupling). Instead, they emit "events" (e.g., "Order Placed") to a message broker (like Kafka or RabbitMQ), and other services listen and react.
   - Extreme decoupling, real-time responsiveness, high throughput.
   - Hard to trace the flow of logic; requires complex infrastructure.
@@ -1351,9 +1348,111 @@ HTML tables organize data in rows and columns.
 
 **Question:**
 
+**Write HTML for displaying table with following output.**
+
+![Table with rowspan and colspan](/images/unit-1/table-with-rowspan-colspan.webp)
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Weekly Schedule</title>
+    <style>
+      table {
+        border-collapse: collapse;
+        width: 600px;
+        text-align: center;
+      }
+      th,
+      td {
+        border: 2px solid black;
+        padding: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <table>
+      <!-- Title Row -->
+      <tr>
+        <th colspan="4">Weekly Schedule</th>
+      </tr>
+
+      <!-- Header Row -->
+      <tr>
+        <th>Time</th>
+        <th>Monday</th>
+        <th>Tuesday</th>
+        <th>Wednesday</th>
+      </tr>
+
+      <!-- 9 AM Row -->
+      <tr>
+        <td>9:00 AM</td>
+        <td rowspan="2"><b>Team Meeting</b></td>
+        <td>Development</td>
+        <td>Development</td>
+      </tr>
+
+      <!-- 10 AM Row -->
+      <tr>
+        <td>10:00 AM</td>
+        <td>Code Review</td>
+        <td rowspan="2"><b>Workshop</b></td>
+      </tr>
+
+      <!-- 11 AM Row -->
+      <tr>
+        <td>11:00 AM</td>
+        <td colspan="2"><b>Lunch Break</b></td>
+      </tr>
+    </table>
+  </body>
+</html>
+```
+
+---
+
+**colspan**
+
+`colspan` is used to make a cell span (cover) multiple columns horizontally.
+
+**Example from code:**
+
+```html
+<th colspan="4">Weekly Schedule</th>
+```
+
+This means:
+
+- The cell "Weekly Schedule" covers **4 columns** (Time, Monday, Tuesday, Wednesday).
+
+---
+
+**rowspan**
+
+`rowspan` is used to make a cell span (cover) multiple rows vertically.
+
+**Example:**
+
+```html
+<td rowspan="2"><b>Team Meeting</b></td>
+```
+
+This means:
+
+- "Team Meeting" covers both:
+  - 9:00 AM row
+  - 10:00 AM row
+
+- So we don’t need to write another Monday cell in the 10:00 AM row.
+
+---
+
+**Question:**
+
 **Write HTML script for displaying table with following output.**
 
-![Table](/images/unit-1/table.webp)
+![Table with list](/images/unit-1/table-with-list.webp)
 
 ```html
 <html>
@@ -2746,7 +2845,9 @@ CSS box-shadow adds depth and dimension to elements. You can create multiple sha
         width: 300px;
         height: 300px;
         background-color: aqua;
-        box-shadow: 5px 5px 5px 0px lightseagreen inset, 5px 5px 3px lightblue;
+        box-shadow:
+          5px 5px 5px 0px lightseagreen inset,
+          5px 5px 3px lightblue;
       }
     </style>
   </head>
@@ -4135,7 +4236,6 @@ Bootstrap is a free and open-source CSS framework directed at responsive, mobile
 
 - This is not css display grid. Plain CSS grid is given by css utility class `d-grid`
 - This is 12 column grid system provided by bootstrap.
-
   - A **row** is a horizontal group of columns.
   - Inside a row, you place **columns**.
   - The screen width is divided into **12 equal columns**.

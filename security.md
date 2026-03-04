@@ -248,6 +248,106 @@ with connection.cursor() as cursor:
 
 ---
 
+**Solution only with SQL**
+
+```sql
+-- What happens in MySQL
+
+CREATE DATABASE demo;
+
+USE demo;
+
+CREATE TABLE notes_note (
+    id INT AUTO_INCREMENT NOT NULL PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    description LONGTEXT NOT NULL
+);
+
+INSERT INTO notes_note (title, description)
+VALUES ('Hello', 'My Description');
+
+SELECT * FROM notes_note;
+
+PREPARE stmt FROM
+'INSERT INTO notes_note (title, description) VALUES (?, ?)';
+
+SET @title = 'Hello';
+SET @desc = 'My Description2';
+
+EXECUTE stmt USING @title, @desc;
+
+DEALLOCATE PREPARE stmt;
+```
+
+**What Happens Here**
+
+- PREPARE - SQL template with ?
+- SET - Define variables
+- EXECUTE - Bind variables safely
+- DEALLOCATE - Clean up
+
+**Solution By Django**
+
+When you use Django ORM like:
+
+```python
+Note.objects.create(title="Hello", description="My Description")
+```
+
+Django does not directly insert values into the SQL string. Instead, it internally generates a **parameterized query** (like your `PREPARE stmt` example).
+
+Behind the scenes, Django does something similar to:
+
+```sql
+INSERT INTO notes_note (title, description) VALUES (%s, %s);
+```
+
+And then passes values separately to the database driver.
+
+So instead of:
+
+Dangerous (string concatenation)
+
+```python
+cursor.execute(f"INSERT INTO notes_note VALUES ('{title}', '{desc}')")
+```
+
+It does:
+
+Safe (parameterized query)
+
+```python
+cursor.execute(
+    "INSERT INTO notes_note (title, description) VALUES (%s, %s)",
+    [title, desc]
+)
+```
+
+**So Why Does Django Use `%s` instead of `?`**
+
+- Django abstracts multiple databases (PostgreSQL, MySQL, SQLite, etc.)
+- The placeholder symbol depends on the database driver.
+- Django translates it to the correct format for that specific database driver
+
+If you're using Django with:
+
+For PostgreSQL - converts `%s` to `$1`
+
+For MySQL - converts `%s` to `?`
+
+---
+
+**Extra:**
+
+    execute()
+    Run single SQL statement
+
+    executescript()
+    Run multiple SQL statements
+    Required to run demo sql injection
+
+---
+
 ### 5.1.3 Cross-Site Request Forgery (CSRF)
 
 #### What is CSRF?
@@ -1531,6 +1631,46 @@ When requests include credentials (cookies, HTTP authentication):
 - `Access-Control-Allow-Credentials` must be `true`
 - Client must set `credentials: 'include'` (fetch) or `withCredentials: true` (XHR)
 
+#### Setup to see CORS Error
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <button type="button" onclick="postData()">Post User</button>
+    <script>
+      function postData() {
+        fetch("http://127.0.0.1:8000/api/registration/", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            name: "bidur",
+            email: "sadsfa@gmail.com",
+            password: "1234567890",
+          }),
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            console.log(data);
+          })
+          .catch((err) => console.log(err));
+      }
+    </script>
+  </body>
+</html>
+```
+
+- Open above html with live server.
+- Given /api/registration/ exits, you will see CORS error in browser console
+- Below is the solution. Add `http://127.0.0.1:5500` in CORS_ALLOWED_ORIGINS.
+
 #### CORS Configuration in Django
 
 ```python
@@ -1553,29 +1693,6 @@ MIDDLEWARE = [
 CORS_ALLOWED_ORIGINS = [
     'https://app.example.com',
     'https://admin.example.com',
-]
-
-# Option 2: Allow all origins (NOT recommended for production)
-# CORS_ALLOW_ALL_ORIGINS = True
-
-# Allow credentials (cookies)
-CORS_ALLOW_CREDENTIALS = True
-
-# Allowed methods
-CORS_ALLOW_METHODS = [
-    'GET',
-    'POST',
-    'PUT',
-    'PATCH',
-    'DELETE',
-    'OPTIONS',
-]
-
-# Allowed headers
-CORS_ALLOW_HEADERS = [
-    'authorization',
-    'content-type',
-    'x-requested-with',
 ]
 ```
 

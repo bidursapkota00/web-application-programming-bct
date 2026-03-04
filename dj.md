@@ -1802,6 +1802,9 @@ python manage.py migrate
 
 # Open Django Shell
 python3 manage.py shell
+
+# To exit from shell
+exit()
 ```
 
 **Read and Update**
@@ -1912,11 +1915,6 @@ Book.objects.filter(rating__lt=3, title__contains="story")
 Book.objects.filter(rating__lt=3, title__icontains="story")
 # <QuerySet [<Book: My Story (2)>]>
 from django.db.models import Q
-Book.objects.filter(Q(rating__lt=3) | Q(is_bestselling=True)))
-#   File "<console>", line 1
-#     Book.objects.filter(Q(rating__lt=3) | Q(is_bestselling=True)))
-#                                                                 ^
-# SyntaxError: unmatched ')'
 Book.objects.filter(Q(rating__lt=3) | Q(is_bestselling=True))
 # <QuerySet [<Book: Lord of the Rings (4)>, <Book: Harry Potter 1 (5)>, <Book: My Story (2)>, <Book: Some random book (1)>]>
 
@@ -1961,6 +1959,7 @@ print(good_books)
 Book.objects.order_by('title')  # Ascending
 Book.objects.order_by('-title')  # Descending
 # Aggregation
+from django.db.models import Count, Avg
 Book.objects.aggregate(Avg('rating'))
 Book.objects.aggregate(total=Count('id'))
 ```
@@ -2001,6 +2000,15 @@ Book.objects.aggregate(total=Count('id'))
 | `lte`        | Less than or equal        | `filter(price__lte=100)`            |
 | `in`         | In a list                 | `filter(id__in=[1, 2, 3])`          |
 | `isnull`     | Is NULL                   | `filter(bio__isnull=True)`          |
+
+---
+
+**Official Django Documentation for:**
+
+[Model Fields](https://docs.djangoproject.com/en/6.0/ref/models/fields/)
+[Validators](https://docs.djangoproject.com/en/6.0/ref/validators/)
+[QuerySet](https://docs.djangoproject.com/en/6.0/ref/models/querysets/)
+[Field Lookups](https://docs.djangoproject.com/en/6.0/ref/models/lookups/)
 
 ---
 

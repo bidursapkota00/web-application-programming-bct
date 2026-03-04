@@ -1,6 +1,6 @@
 *.pdf
 /notes
-test.md
-test.js
-test.html
+test*.md
+test*.js
+test*.html
 __pycache__
