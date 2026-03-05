@@ -2247,495 +2247,30 @@ Breakpoints are most effective when they mark significant layout changes rather 
 
 ---
 
-#### 6.5.4 Responsive Typography
+#### 6.5.4 Other Responsive Design Considerations
 
-#### The Importance of Typography in Responsive Design
-
-Typography is a critical element of responsive design that is often overlooked in favor of layout concerns. Text is the primary means of communication on most websites, and its readability directly affects user comprehension and experience. Typography that works well on a desktop monitor may be completely unreadable on a smartphone, or vice versa.
-
-Responsive typography addresses how text elements like headings, body copy, and navigation labels adapt across different screen sizes. The goals are to maintain readability, establish visual hierarchy, and ensure comfortable reading experiences on all devices.
-
-#### Font Size Considerations
-
-Font sizes need to scale appropriately for different devices. Text that appears appropriately sized on a 27-inch desktop monitor may be far too large on a smartphone screen, overwhelming the limited space. Conversely, text that looks fine on mobile may appear tiny and difficult to read on large screens.
-
-The base body text size is the foundation for all other text. A common practice is to use 16 pixels as the baseline font size, which most browsers use as their default. This size has been found to be comfortably readable for most users on most devices.
-
-Heading sizes should maintain proportional relationships with body text while adapting to available space. On mobile screens, heading sizes are often reduced relative to their desktop equivalents to prevent headings from overwhelming the content. A heading that is four times the body text size on desktop might be reduced to two and a half times on mobile.
-
-#### Line Length and Readability
-
-Line length, also called measure, significantly impacts reading comfort. Research in typography has established that optimal line lengths for sustained reading are between 45 and 75 characters per line. Lines shorter than this cause the eye to jump too frequently, while lines longer than this cause readers to lose their place when moving to the next line.
-
-On narrow mobile screens, achieving optimal line lengths is challenging because the screen width is limited. However, on wide desktop screens, text containers must be constrained to prevent lines from becoming too long. Without constraints, text on a wide monitor might extend to 150 or more characters per line, making reading uncomfortable.
-
-Responsive typography must balance line length across all screen sizes. On mobile, the design might accept slightly shorter lines as a necessary compromise. On desktop, maximum widths should constrain text containers to maintain comfortable reading lengths.
-
-#### Line Height and Spacing
-
-Line height, the vertical space between lines of text, affects readability and should be considered in responsive designs. Tighter line heights can work for short headlines, while body text benefits from more generous spacing.
-
-As font sizes change across breakpoints, line heights may need adjustment. A line height that provides comfortable spacing for 16-pixel text might feel too cramped for 14-pixel text. Expressing line height as a unitless ratio (like 1.5) rather than an absolute value allows it to scale proportionally with font size changes.
-
-Paragraph spacing, margins around headings, and other vertical rhythm elements also contribute to readable typography. These spaces may need to compress on smaller screens where vertical space is limited while expanding on larger screens where generous whitespace improves legibility.
-
-#### Responsive Typography Techniques
-
-**Viewport Units**
-
-CSS viewport units (vw, vh) allow font sizes to scale directly with the viewport size. A font set to 4vw will always be four percent of the viewport width. This creates smoothly scaling typography without breakpoints.
-
-However, pure viewport units can be problematic because they may result in text that is too small on narrow viewports or too large on wide viewports. Combining viewport units with minimum and maximum constraints using CSS calc() and clamp() functions provides more controlled scaling.
-
-**Fluid Typography**
-
-Fluid typography uses mathematical formulas to smoothly scale font sizes between minimum and maximum values based on viewport width. Rather than jumping between fixed sizes at breakpoints, fluid typography creates gradual transitions.
-
-The CSS clamp() function is particularly useful for fluid typography. It accepts three values: a minimum, a preferred value (often using viewport units), and a maximum. The browser uses the preferred value unless it would result in a size smaller than the minimum or larger than the maximum.
-
-```css
-/* Example of fluid typography */
-h1 {
-  font-size: clamp(1.5rem, 4vw, 3rem);
-}
-```
+- **Responsive Typography**: Font sizes should scale across devices; use relative units (rem, em) or CSS clamp() for fluid scaling between a minimum and maximum size. Optimal line length for readability is 45–75 characters per line. Line height expressed as a unitless ratio (e.g. 1.5) scales proportionally with font size.
+- **Responsive Images**: Set `max-width: 100%; height: auto` so images scale within containers. Use the `srcset` attribute to serve different image sizes based on viewport and pixel density. The `<picture>` element enables art direction by serving entirely different crops per screen size.
+- **Lazy Loading**: Defer offscreen images using `loading="lazy"` to improve initial page load performance.
+- **Responsive Video and Embeds**: Use the intrinsic ratio technique (e.g. `padding-bottom: 56.25%` for 16:9) to maintain aspect ratios for iframes and video across screen sizes.
+- **CSS Frameworks**: Bootstrap (12-column grid, component library), Tailwind CSS (utility-first), and Foundation (accessibility-focused) provide pre-built responsive systems. Frameworks speed up development but add file-size overhead.
+- **CSS Custom Properties**: Variables can be redefined inside media queries, enabling typography, spacing, and color to adapt at each breakpoint from a single source of truth.
+- **Performance Optimization**: Minify CSS/JS, compress images (WebP/AVIF), enable gzip/Brotli, inline critical CSS, defer non-essential JS, and use caching headers. Perceived performance is improved via skeleton screens, optimistic UI updates, and progressive loading.
+- **Core Web Vitals**: First Contentful Paint (FCP), Largest Contentful Paint (LCP), Cumulative Layout Shift (CLS), and Interaction to Next Paint (INP) measure real-user performance and affect SEO.
+- **Testing Responsive Designs**: Test just below, at, and just above each breakpoint, plus extreme widths. Use browser DevTools (Chrome Device Mode, Firefox Responsive Mode) for quick checks, and real devices or cloud services (BrowserStack) for accurate results.
 
 ---
 
-#### 6.5.5 Responsive Images and Media
-
-#### The Challenge of Images in Responsive Design
-
-Images present unique challenges for responsive design. Unlike text that can reflow to fit any container, images have fixed aspect ratios and intrinsic dimensions. A large image designed for a desktop hero section may be inappropriate for a mobile screen, not just in dimensions but in file size and bandwidth requirements.
-
-Responsive image strategies address two related concerns: ensuring images display correctly at all screen sizes, and ensuring efficient delivery so users don't download larger images than necessary.
-
-#### Flexible Image Basics
-
-The most fundamental responsive image technique is making images fluid within their containers. By setting the maximum width to one hundred percent and height to auto, images scale down to fit their containers while maintaining their aspect ratio.
-
-This approach prevents images from breaking layouts on narrow screens but doesn't solve the efficiency problem. A high-resolution image designed for large screens will still be downloaded by mobile users, wasting bandwidth and slowing page loads.
-
-#### Responsive Image Techniques
-
-**The srcset Attribute**
-
-HTML's srcset attribute allows specifying multiple image sources for different conditions. The browser selects the most appropriate image based on the current viewport size and device pixel ratio. This means mobile users can receive smaller images while desktop users receive larger, higher-quality versions.
-
-The srcset attribute can use width descriptors (like 800w, 1200w) to indicate the pixel width of each image, or pixel density descriptors (like 1x, 2x) for serving higher-resolution images to high-DPI displays.
-
-**The sizes Attribute**
-
-When using width descriptors in srcset, the sizes attribute tells the browser how wide the image will be displayed. This information helps the browser select the correct image before the CSS has been fully parsed and applied. Without sizes, the browser might make suboptimal choices.
-
-**The picture Element**
-
-For more complex responsive image needs, the picture element provides art direction capabilities. Different image sources can be specified for different conditions, allowing not just different sizes but entirely different images or crops for different screens.
-
-Art direction is useful when a wide landscape image works on desktop but requires a tighter crop on mobile to keep the subject visible. The picture element can serve the appropriate crop for each screen size.
-
-#### Lazy Loading Images
-
-Lazy loading delays loading images until they are about to enter the viewport. This improves initial page load performance by only downloading images that users will actually see. Images further down the page load as users scroll toward them.
-
-The loading="lazy" attribute provides native browser support for lazy loading. This attribute can be added to img elements to indicate that the image doesn't need to load until the user scrolls near it.
-
-#### Responsive Video and Embeds
-
-Video and embedded content like maps or social media widgets also need to respond to different screen sizes. Video maintains aspect ratios differently than images, and embedded iframes from third-party services may have fixed dimensions.
-
-The intrinsic ratio technique uses padding to maintain aspect ratios for embedded content. By setting the height to zero and using padding-bottom as a percentage (such as 56.25% for 16:9 video), the container maintains its aspect ratio while the embedded content fills the container.
-
----
-
-#### 6.5.6 User Experience (UX) Fundamentals
-
-#### What is User Experience?
-
-User experience, commonly abbreviated as UX, encompasses all aspects of a user's interaction with a website, application, or product. It includes not just the visual design but also the ease of use, the efficiency of completing tasks, the emotional responses evoked, and the overall satisfaction with the experience.
-
-Good user experience is often invisible. When a website works exactly as users expect, they accomplish their goals without friction and may not consciously notice the design at all. Poor user experience, on the other hand, calls attention to itself through confusion, frustration, and failed attempts to accomplish tasks.
-
-UX design draws on multiple disciplines including psychology, sociology, design, technology, and business. It requires understanding how people think, what they need, and how they interact with technology. The goal is to create products that are not only functional but also enjoyable and meaningful to use.
-
-#### The Relationship Between UX and Responsive Design
-
-Responsive design is a subset of user experience. A responsive website that displays correctly on all devices but is confusing to navigate or difficult to use has failed at delivering a good user experience. Responsive design ensures the website works technically, while UX design ensures it works for people.
-
-User experience must be considered at every stage of responsive design. As layouts adapt for different screens, the user experience at each screen size must be considered independently. Navigation patterns that work on desktop may not translate to mobile. Touch interactions differ from mouse and keyboard interactions. Smaller screens require different content hierarchies and information architecture.
-
-The best responsive designs maintain consistent user experiences across devices while adapting to the unique characteristics and constraints of each. Users should feel like they are using the same product whether on their phone or their laptop, even if the specific interface elements differ.
-
-#### Core UX Principles
-
-**Learnability**
-
-New users should be able to learn how to use the interface quickly. Common design patterns, clear labels, and intuitive organization help users understand what to do. Interfaces that require extensive learning before becoming useful create barriers to adoption.
-
-Learnability is particularly important for responsive designs because users may encounter the interface on different devices. A user who learned the desktop version should be able to use the mobile version without relearning everything, even if the specific interface elements have changed.
-
-**Efficiency**
-
-Once users have learned the interface, they should be able to accomplish tasks efficiently. Frequently used features should be easily accessible, and common workflows should require minimal steps. Efficiency directly impacts user satisfaction and productivity.
-
-Different devices may require different efficiency optimizations. A desktop user might benefit from keyboard shortcuts, while a mobile user needs large, easily tappable targets. Both should be able to complete tasks without unnecessary friction.
-
-**Memorability**
-
-Users who return to an interface after a period of non-use should be able to remember how to use it. Consistent design patterns, meaningful organization, and clear visual hierarchies aid memory. Interfaces that are easy to forget must be relearned repeatedly.
-
-**Error Prevention and Recovery**
-
-Good interfaces prevent errors before they occur through constraints, confirmations, and clear feedback. When errors do occur, helpful messages guide users toward resolution. Destructive actions should require confirmation, and undo functionality should be available where possible.
-
-Error handling needs particular attention in responsive design. Mobile users typing on small keyboards may make more typographical errors. Network connectivity on mobile devices may be less reliable. The interface should anticipate and gracefully handle these conditions.
-
-**Satisfaction**
-
-Users should feel satisfied with their experience. Satisfaction encompasses both the absence of frustration and the presence of positive emotions. Beautiful design, smooth interactions, and successful task completion all contribute to satisfaction.
-
-Satisfaction is subjective and varies between users. Different user segments may have different expectations and preferences. Research and testing help ensure the design satisfies its intended audience.
-
----
-
-#### 6.5.7 Navigation Design for Responsive Interfaces
-
-#### The Importance of Navigation
-
-Navigation is how users move through a website and find the content they need. Clear, consistent navigation is essential for usability. Users who cannot find what they are looking for will leave, no matter how good the content is.
-
-Navigation design becomes more complex in responsive contexts because the navigation elements themselves must adapt to different screen sizes. A horizontal navigation bar that works well on desktop may not fit on a mobile screen. The challenge is maintaining navigability across all devices while adapting the specific implementation to each context.
-
-#### Desktop Navigation Patterns
-
-Desktop screens typically have enough horizontal space for navigation bars that display all primary navigation items visible at once. Users can see their options at a glance and select their destination with a single click. Dropdown menus can reveal secondary navigation items on hover.
-
-Mega menus extend the dropdown concept to display many navigation options organized in columns and categories. These work well for sites with extensive content hierarchies but require careful design to avoid overwhelming users.
-
-#### Mobile Navigation Patterns
-
-Mobile screens lack the horizontal space for traditional navigation bars. Several patterns have emerged to handle navigation on narrow screens:
-
-**Hamburger Menu**
-
-The hamburger menu (three horizontal lines) is nearly ubiquitous in mobile design. Tapping the icon reveals a slide-out or dropdown menu containing navigation links. While widely recognized, hamburger menus hide navigation from view, which can reduce discoverability.
-
-**Bottom Navigation**
-
-Bottom navigation bars place primary navigation items in a fixed bar at the bottom of the screen. This pattern, common in native mobile apps, places navigation within easy thumb reach. It works well for sites with a small number of primary sections.
-
-**Tab Bar**
-
-Similar to bottom navigation, tab bars display primary navigation as horizontal tabs. They are appropriate when the number of top-level sections is small (typically five or fewer) and when moving between sections is a frequent action.
-
-**Priority Plus**
-
-The priority plus pattern displays as many navigation items as will fit, with remaining items collected under a "more" menu. As the screen narrows, items progressively move into the overflow menu. This pattern provides visibility for the most important items while accommodating any screen size.
-
-#### Navigation Best Practices
-
-**Consistency**
-
-Navigation should be consistent throughout the site. Items should appear in the same order and behave the same way on every page. Users should never wonder how to get from one part of the site to another.
-
-**Clear Labels**
-
-Navigation labels should clearly describe destinations. Avoid clever or branded terminology that might confuse users. Labels should be concise but specific enough to differentiate between sections.
-
-**Current Location Indication**
-
-Users should always know where they are in the site structure. The current page or section should be visually indicated in the navigation. Breadcrumbs provide additional context for deep content hierarchies.
-
-**Accessible Navigation**
-
-Navigation must be accessible to users with disabilities. Keyboard navigation should be possible for all navigation elements. Screen readers should be able to convey the navigation structure. Focus indicators should be visible.
-
----
-
-#### 6.5.8 Touch Interaction Design
-
-#### Understanding Touch Interfaces
-
-Touch interfaces have fundamentally different characteristics than mouse and keyboard interfaces. Users interact directly with content using their fingers rather than through an intermediary device. This directness creates intimacy but also introduces constraints that designers must accommodate.
-
-Touch interactions are less precise than mouse interactions. Fingers are larger than mouse pointers and obscure the content being touched. Users cannot see exactly what they are selecting until they lift their finger. This imprecision requires larger touch targets and more forgiving interaction areas.
-
-Touch interfaces also lack hover states. With a mouse, users can see feedback as they move over elements without clicking. Touch has no equivalent; users must commit to touching before receiving feedback. This changes how interactive elements should be designed and how feedback should be provided.
-
-#### Touch Target Sizing
-
-Touch targets must be large enough for users to tap accurately with their fingers. Research has established that touch targets should be at least 44 by 44 pixels. This size accommodates the average adult fingertip and allows for the imprecision inherent in touch interaction.
-
-Smaller targets increase error rates as users struggle to tap precisely. Targets that are too close together cause accidental activation of adjacent elements. Adequate spacing between touch targets is as important as the target size itself.
-
-The 44-pixel minimum assumes targets are isolated with sufficient surrounding space. In dense interfaces with many adjacent targets, larger sizes may be necessary. Different contexts and user populations (such as elderly users with reduced dexterity) may require larger targets.
-
-#### Designing for Touch Gestures
-
-Beyond simple taps, touch interfaces support a vocabulary of gestures that enable richer interactions:
-
-**Swipe**
-
-Horizontal or vertical swipes are used for navigating between pages or items, scrolling content, or revealing hidden controls. Carousel interfaces commonly use swipe to move between slides. Pull-to-refresh uses a downward swipe to update content.
-
-**Pinch and Spread**
-
-Pinch and spread gestures zoom in and out of content. While commonly used for images and maps, these gestures should not be the only way to accomplish zooming. Providing explicit zoom controls ensures accessibility.
-
-**Long Press**
-
-Long press (pressing and holding) typically reveals secondary options or enters an edit mode. This gesture is less discoverable than a tap, so it should be reserved for secondary actions rather than primary functionality.
-
-**Double Tap**
-
-Double tap often toggles between zoomed and normal views or provides quick access to features. Like long press, double tap is not immediately discoverable and should be used sparingly.
-
-#### Gesture Best Practices
-
-Not all users are familiar with all gestures. Essential functionality should never be available only through non-obvious gestures. Consider providing gesture hints—subtle visual indicators that suggest an element can be swiped or dragged.
-
-Gestures should feel natural and have clear connections to their outcomes. A right swipe to move forward and left swipe to move back follows the natural reading direction for left-to-right languages. Gestures that contradict user expectations create confusion.
-
-Provide visual feedback during gestures. As users drag an element, it should move with their finger. As they pinch to zoom, the content should scale smoothly. This continuous feedback confirms that the gesture is being recognized and helps users gauge the result.
-
----
-
-#### 6.5.9 Forms and Input Design for Mobile
-
-#### The Challenge of Mobile Forms
-
-Forms are difficult on mobile devices. Small screens limit the space available for inputs. On-screen keyboards consume substantial screen real estate. Touch typing is slower and more error-prone than keyboard typing. Users are often distracted or multitasking when using mobile devices.
-
-Despite these challenges, forms are essential for many web interactions. User registration, login, checkout, search, and contact all typically involve forms. Good mobile form design minimizes user effort while ensuring accurate data collection.
-
-#### Reducing User Effort
-
-The most effective way to improve mobile forms is to require less input. Every field represents effort and potential frustration for mobile users. Eliminate optional fields mercilessly. Consider whether all required information is truly necessary.
-
-Autofill and autocomplete features can significantly reduce typing. Proper input type attributes enable browsers to suggest previously entered information and to display appropriate keyboards. Address lookups and postal code searches can populate multiple fields from minimal input.
-
-Social login options eliminate registration forms entirely for many users. Single sign-on with existing accounts (Google, Apple, social networks) provides a one-tap alternative to manual form entry.
-
-#### Mobile-Optimized Input Types
-
-HTML5 introduced input types specifically designed for different kinds of data. Using the correct input type improves the mobile experience by displaying the appropriate keyboard and enabling browser-native validation:
-
-- Email inputs display keyboards with easily accessible @ symbols
-- Tel inputs display numeric keypads
-- URL inputs display keyboards with .com shortcuts
-- Number inputs display numeric keyboards
-- Date inputs display date pickers
-- Search inputs display keyboards with search buttons
-
-Each input type optimizes the keyboard for the expected input, reducing keystrokes and errors.
-
-#### Form Layout Considerations
-
-Mobile forms work best as single-column layouts. Multi-column forms that work on desktop become cramped and confusing on narrow screens. Each form field should receive the full screen width.
-
-Labels should appear above inputs rather than beside them. This vertical arrangement uses available screen width efficiently and maintains readability even as viewport sizes change.
-
-Input fields should be large enough for comfortable touch interaction. Users should not need to tap precisely to select a field. The hit area should extend beyond the visible input border.
-
-#### Validation and Error Handling
-
-Form validation should help users succeed, not punish them for mistakes. Inline validation provides immediate feedback as users complete fields, allowing correction before form submission. This is particularly valuable on mobile where returning to fix errors is frustrating.
-
-Error messages should be specific and constructive. Rather than simply indicating that a field is invalid, explain what is expected. Position error messages close to the relevant fields so users can easily connect the message to the problem.
-
-Avoid relying solely on color to indicate errors. Users with color vision deficiencies may not perceive red error states. Combine color with icons, text, and border styles to ensure errors are noticeable to all users.
-
----
-
-#### 6.5.10 Performance and Usability
-
-#### The Connection Between Performance and User Experience
-
-Performance is a fundamental component of user experience. Users perceive slow websites as lower quality, less trustworthy, and more frustrating. Research consistently shows that performance impacts business metrics including conversion rates, engagement, and revenue.
-
-Mobile users are particularly sensitive to performance because mobile networks are often slower and less reliable than wired connections. Mobile devices may have less processing power than desktop computers. Pages that load quickly on a fast desktop connection may feel sluggish on a mobile network.
-
-Performance expectations have risen as users have become accustomed to fast-loading native apps. Web pages that would have seemed fast a decade ago now feel slow. Meeting modern performance expectations requires deliberate optimization.
-
-#### Key Performance Metrics
-
-Several metrics help quantify page performance from the user's perspective:
-
-**First Contentful Paint (FCP)**
-
-FCP measures the time from navigation until the first piece of content is rendered. This could be text, an image, or background color. FCP indicates when users first see something happening.
-
-**Largest Contentful Paint (LCP)**
-
-LCP measures when the largest visible content element finishes loading. This is often a hero image or headline text. LCP indicates when the main content is available, which users perceive as the page being "loaded."
-
-**Cumulative Layout Shift (CLS)**
-
-CLS measures visual stability by quantifying how much the layout shifts during loading. When images load, advertisements appear, or fonts swap, content may jump unexpectedly. These shifts frustrate users, especially when they cause misclicks.
-
-**First Input Delay (FID) and Interaction to Next Paint (INP)**
-
-These metrics measure responsiveness to user interaction. FID measures delay before the browser can respond to the first user interaction. INP measures responsiveness throughout the page lifecycle. Slow responses make interfaces feel sluggish.
-
-#### Optimizing for Performance
-
-**Minimize Resource Size**
-
-Smaller files download faster. Compress images using modern formats like WebP or AVIF. Minify CSS and JavaScript by removing unnecessary characters. Enable server-side compression (gzip or Brotli) for text-based files.
-
-**Reduce Resource Requests**
-
-Each resource request adds overhead. Combine files where possible. Use CSS sprites for small icons. Inline critical CSS to avoid render-blocking requests. Consider whether each third-party script is truly necessary.
-
-**Prioritize Critical Content**
-
-Load content in priority order based on user visibility and importance. Critical CSS needed for above-the-fold content should load immediately. Below-the-fold images should lazy load. Non-essential JavaScript should defer.
-
-**Use Caching Effectively**
-
-Caching allows browsers to reuse previously downloaded resources. Configure appropriate cache headers so returning visitors don't re-download unchanged files. Service workers enable fine-grained cache control.
-
-#### Perceived Performance
-
-Actual performance and perceived performance are different. Users don't measure load times with stopwatches; they form subjective impressions. Several techniques improve perceived performance even when actual performance remains constant:
-
-**Skeleton Screens**
-
-Skeleton screens show placeholder shapes where content will appear, indicating that loading is in progress. They feel faster than blank screens or spinner indicators because they suggest immediate progress and give users a preview of the page structure.
-
-**Optimistic Updates**
-
-Optimistic updates show the result of an action immediately, before server confirmation. When a user likes a post, the heart icon changes immediately while the request is sent in the background. If the request fails, the UI reverts. This makes interactions feel instant.
-
-**Progressive Loading**
-
-Progressive loading presents content incrementally as it becomes available rather than waiting until everything is ready. Users can begin reading or interacting while the rest of the page loads. This is particularly effective for content-heavy pages.
-
----
-
-#### 6.5.11 Accessibility in Responsive Design
-
-#### What is Web Accessibility?
-
-Web accessibility means that websites and applications are designed so that people with disabilities can use them effectively. Disabilities that affect web use include visual impairments (blindness, low vision, color blindness), hearing impairments, motor impairments, and cognitive impairments.
-
-Accessibility is both an ethical imperative and often a legal requirement. Many countries have laws requiring digital accessibility. Beyond compliance, accessible design often improves usability for all users, not just those with disabilities.
-
-Responsive design and accessibility are complementary concerns. Many responsive design techniques (flexible layouts, scalable text) improve accessibility. However, responsive adaptations can also introduce accessibility problems if not handled carefully.
-
-#### Screen Reader Compatibility
-
-Screen readers are assistive technologies that read web content aloud for users who cannot see the screen. Ensuring screen reader compatibility is essential for accessibility.
-
-Semantic HTML provides the foundation for screen reader accessibility. Using appropriate elements (headings, lists, buttons, links) gives screen readers the information needed to convey page structure. Divs and spans with no semantic meaning are invisible to assistive technology.
-
-ARIA (Accessible Rich Internet Applications) attributes provide additional information when semantic HTML is insufficient. ARIA can describe roles, states, and relationships of interface elements. However, ARIA should supplement semantic HTML, not replace it.
-
-Responsive design changes can affect screen reader experience. Navigation that transforms from a bar to a hamburger menu may confuse screen reader users if the transformation isn't communicated. Hidden content should be properly hidden from assistive technology, not just visually hidden.
-
-#### Keyboard Navigation
-
-Many users navigate websites using only a keyboard, either due to motor impairments or personal preference. All interactive elements must be accessible and operable via keyboard.
-
-Focus management is critical for keyboard navigation. Users navigate by pressing Tab to move between interactive elements. The focus order should follow a logical sequence. Focus should be visible so users know where they are. Focus should never be trapped where users cannot escape.
-
-Responsive designs must maintain keyboard accessibility across all screen sizes. Mobile-specific interfaces like hamburger menus must be keyboard accessible even on desktop for users who might use keyboards with mobile-sized browser windows.
-
-#### Color and Contrast
-
-Sufficient color contrast ensures that text is readable by users with low vision or color blindness. The Web Content Accessibility Guidelines (WCAG) specify minimum contrast ratios between text and background colors.
-
-Color should not be the only means of conveying information. Error states indicated only by red text may be invisible to colorblind users. Combine color with icons, text, or other visual indicators.
-
-Responsive font sizes should remain readable. Extremely small text may be visible on high-resolution screens but unreadable for users with visual impairments. Minimum text sizes (typically 16 pixels for body text) help ensure readability.
-
-#### Touch and Motor Accessibility
-
-Touch targets affect accessibility for users with motor impairments. Larger touch targets are easier to activate for users with limited dexterity. Adequate spacing prevents accidental activation of adjacent elements.
-
-Timeout-based interactions can be problematic. If an interface requires action within a time limit, users with motor impairments may not be able to complete the action in time. Provide options to extend or disable timeouts.
-
-Gesture-based interactions should have alternatives. Not all users can perform complex gestures. Provide buttons or other controls that accomplish the same functions as gestures.
-
----
-
-#### 6.5.12 Testing Responsive Designs
-
-#### Why Testing Matters
-
-Responsive designs are complex, with many possible states depending on viewport size, device capabilities, and user preferences. Testing ensures that the design works correctly across this range of conditions. Without thorough testing, problems may ship to production and frustrate real users.
-
-Testing should occur throughout the design and development process, not just at the end. Early testing catches problems when they are easiest to fix. Continuous testing ensures that new changes don't break existing functionality.
-
-#### Browser and Device Testing
-
-Responsive designs should be tested across multiple browsers and devices. Each browser has slightly different rendering behavior. Mobile browsers differ from desktop browsers yet again. Real device testing catches issues that may not appear in simulations.
-
-Major browsers to test include Chrome, Firefox, Safari, and Edge. Each should be tested on both desktop and mobile versions where applicable. Safari on iOS in particular has unique behaviors that require specific testing.
-
-Physical devices provide the most accurate testing, but maintaining a device library is expensive. Device testing services like BrowserStack and Sauce Labs provide access to many devices without physical ownership. These services are particularly valuable for testing devices you don't own.
-
-#### Responsive Design Testing Tools
-
-Browser developer tools include responsive design modes that simulate different viewport sizes. These tools allow quick testing of many screen sizes without switching devices. However, they do not perfectly replicate device behavior and should supplement, not replace, real device testing.
-
-Chrome DevTools' Device Mode simulates different viewport sizes and pixel densities. It also provides presets for common devices and the ability to throttle network speed to simulate mobile conditions.
-
-Firefox's Responsive Design Mode provides similar functionality with an interface for selecting viewport sizes and simulating touch events.
-
-#### Viewport Testing Strategy
-
-Rather than testing every possible pixel width, focus testing on critical points:
-
-- Just below each breakpoint
-- At each breakpoint
-- Just above each breakpoint
-- The most common viewport sizes (based on analytics)
-- Extreme sizes (very narrow, very wide)
-
-This strategy ensures that breakpoint transitions work correctly and that the design handles edge cases.
-
-#### Accessibility Testing
-
-Accessibility testing verifies that the design is usable by people with disabilities. Testing should include automated tools, manual testing, and ideally testing with actual users who have disabilities.
-
-Automated tools like WAVE, axe, and Lighthouse identify common accessibility issues such as missing alternative text, insufficient contrast, and form labeling problems. These tools catch many issues but cannot identify all accessibility problems.
-
-Manual testing includes keyboard navigation testing, zoom testing, and screen reader testing. Navigate the entire site using only a keyboard. Zoom to 200 percent or more and verify the layout remains usable. Navigate with a screen reader to experience how assistive technology users perceive the site.
-
----
-
-#### 6.5.13 Responsive Design Frameworks and Tools
-
-#### CSS Frameworks for Responsive Design
-
-CSS frameworks provide pre-built responsive grid systems, components, and utilities that accelerate development. Rather than building responsive systems from scratch, developers can leverage frameworks to establish responsive foundations quickly.
-
-**Bootstrap**
-
-Bootstrap is the most widely used CSS framework for responsive design. It provides a twelve-column grid system, responsive breakpoints, and a comprehensive component library. Bootstrap's popularity means extensive documentation, community support, and third-party themes.
-
-**Tailwind CSS**
-
-Tailwind is a utility-first CSS framework that provides low-level utility classes for building custom designs. Unlike Bootstrap's pre-designed components, Tailwind provides building blocks for creating unique designs. Tailwind's responsive utilities make mobile-first development straightforward.
-
-**Foundation**
-
-Foundation is an advanced framework for professional web designers. It provides a flexible grid system, responsive navigation patterns, and accessibility-focused components. Foundation emphasizes semantic HTML and accessibility best practices.
-
-#### When to Use Frameworks
-
-Frameworks accelerate development when building standard applications with conventional layouts. They provide tested, cross-browser compatible code that handles responsive design complexities. For projects with tight deadlines or limited CSS expertise, frameworks are valuable tools.
-
-However, frameworks add weight to the page. Components and utilities you don't use still contribute to file sizes unless tree-shaking is employed. For highly custom designs, fighting against framework conventions may create more work than it saves.
-
-Consider starting projects without a framework and adding one only if it genuinely speeds development. Small, focused sites may not benefit from framework complexity. Larger applications with standardized components often benefit from framework structure.
-
-#### CSS Custom Properties for Responsive Design
-
-CSS custom properties (variables) enable flexible theming and responsive adjustments without JavaScript. Custom properties can be redefined within media queries, allowing values to change at breakpoints.
-
-Typography scales, spacing systems, and color schemes can all use custom properties that adapt to viewport size. This creates maintainable responsive systems where changes to a few property values cascade through the entire design.
+#### 6.5.5 UX Considerations
+
+- **Usability Principles**: Visibility (key features easy to find), feedback (prompt system responses), consistency (similar elements behave the same), error prevention (confirmations for destructive actions), and error recovery (clear, constructive messages with undo options).
+- **Learnability**: Interfaces should be intuitive for new users through familiar patterns and clear labels; users who learned the desktop version should transfer that knowledge to mobile.
+- **Efficiency and Memorability**: Frequent tasks should require minimal steps; consistent patterns help returning users remember how to use the interface.
+- **Navigation Design**: Desktop uses horizontal bars and mega menus; mobile patterns include hamburger menus, bottom navigation bars, tab bars, and priority-plus (overflow) menus. Navigation must be consistent, clearly labeled, and indicate current location.
+- **Touch Interaction**: Touch targets should be at least 44×44 px with adequate spacing. Touch lacks hover states, so important info must not be hidden behind hover. Common gestures (swipe, pinch, long press, double tap) should feel natural and always have non-gesture alternatives.
+- **Mobile Form Design**: Minimize required fields; use correct HTML5 input types (email, tel, url, number, date) for appropriate keyboards; use single-column layout with labels above inputs; provide inline validation with constructive error messages; never rely on color alone for error states.
+- **Accessibility**: Use semantic HTML and ARIA attributes for screen reader compatibility; ensure all interactive elements are keyboard-navigable with visible focus indicators; maintain WCAG contrast ratios; provide alternatives for gesture-based and timeout-based interactions.
+- **Satisfaction**: Beautiful design, smooth animations (60 fps), and successful task completion contribute to user satisfaction. Perceived performance techniques (skeleton screens, optimistic updates) make interfaces feel responsive.
 
 ---
 
@@ -2743,142 +2278,98 @@ Typography scales, spacing systems, and color schemes can all use custom propert
 
 The following questions are designed for bachelor-level students. Each question carries 7 marks.
 
-1. Write short notes on: [3+4]
-   a. Full-stack development
+1. Write short notes on: [3+4]  
+   a. Full-stack development  
    b. Frontend-backend integration
 
-2. Write short notes on: [4+3]
-   a. RESTful API principles
+2. Write short notes on: [4+3]  
+   a. RESTful API principles  
    b. Build pipeline in web development
 
-3. Write short notes on: [3+4]
-   a. Monolithic architecture
+3. Write short notes on: [3+4]  
+   a. Monolithic architecture  
    b. Decoupled (microservices) architecture
 
-4. Write short notes on: [4+3]
-   a. Unit testing and the AAA pattern
+4. Write short notes on: [4+3]  
+   a. Unit testing and the AAA pattern  
    b. Integration testing approaches
 
-5. Write short notes on: [3+4]
-   a. Testing pyramid
+5. Write short notes on: [3+4]  
+   a. Testing pyramid  
    b. End-to-end (UI) testing
 
-6. Write short notes on: [4+3]
-   a. Test-Driven Development (TDD)
+6. Write short notes on: [4+3]  
+   a. Test-Driven Development (TDD)  
    b. Quality Assurance (QA) vs Testing
 
-7. Write short notes on: [3+4]
-   a. Test automation benefits
+7. Write short notes on: [3+4]  
+   a. Test automation benefits  
    b. Code review practices
 
-8. Write short notes on: [4+3]
-   a. DevOps principles
+8. Write short notes on: [4+3]  
+   a. DevOps principles  
    b. DevOps lifecycle
 
-9. Write short notes on: [3+4]
-   a. Continuous Integration (CI)
+9. Write short notes on: [3+4]  
+   a. Continuous Integration (CI)  
    b. Continuous Delivery vs Continuous Deployment
 
-10. Write short notes on: [4+3]
-    a. CI/CD pipelines
+10. Write short notes on: [4+3]  
+    a. CI/CD pipelines  
     b. GitHub Actions
 
-11. Write short notes on: [3+4]
-    a. Docker containers
+11. Write short notes on: [3+4]  
+    a. Docker containers  
     b. Containers vs Virtual Machines
 
-12. Write short notes on: [4+3]
-    a. Dockerfile instructions
+12. Write short notes on: [4+3]  
+    a. Dockerfile instructions  
     b. Docker benefits
 
-13. Write short notes on: [3+4]
-    a. Blue-green deployment
+13. Write short notes on: [3+4]  
+    a. Blue-green deployment  
     b. Canary deployment
 
-14. Write short notes on: [4+3]
-    a. Rolling deployment
+14. Write short notes on: [4+3]  
+    a. Rolling deployment  
     b. Feature flags
 
-15. Write short notes on: [3+4]
-    a. Infrastructure as Code (IaC)
+15. Write short notes on: [3+4]  
+    a. Infrastructure as Code (IaC)  
     b. Monitoring and observability
 
-16. Write short notes on: [4+3]
-    a. Progressive Web Apps (PWAs)
+16. Write short notes on: [4+3]  
+    a. Progressive Web Apps (PWAs)  
     b. PWA characteristics
 
-17. Write short notes on: [3+4]
-    a. Service workers
+17. Write short notes on: [3+4]  
+    a. Service workers  
     b. Service worker lifecycle
 
-18. Write short notes on: [4+3]
-    a. Cache-first caching strategy
+18. Write short notes on: [4+3]  
+    a. Cache-first caching strategy  
     b. Network-first caching strategy
 
-19. Write short notes on: [3+4]
-    a. Stale-while-revalidate strategy
+19. Write short notes on: [3+4]  
+    a. Stale-while-revalidate strategy  
     b. Offline-first approach
 
-20. Write short notes on: [4+3]
-    a. Web app manifest
+20. Write short notes on: [4+3]  
+    a. Web app manifest  
     b. PWA installation criteria
 
-21. Write short notes on: [3+4]
-    a. Responsive web design
+21. Write short notes on: [3+4]  
+    a. Responsive web design  
     b. Mobile-first approach
 
-22. Write short notes on: [4+3]
-    a. Fluid grids
-    b. Media queries
+22. Write short notes on: [4+3]  
+    a. Fluid grids and media queries  
+    b. Breakpoints in responsive design
 
-23. Write short notes on: [3+4]
-    a. Breakpoints in responsive design
-    b. Content-based breakpoints
+23. Write short notes on: [3+4]  
+    a. Responsive design considerations (typography, images, performance)  
+    b. UX considerations (usability principles, navigation, touch design)
 
-24. Write short notes on: [4+3]
-    a. Responsive typography
-    b. Fluid typography with clamp()
-
-25. Write short notes on: [3+4]
-    a. Responsive images
-    b. Lazy loading
-
-26. Write short notes on: [4+3]
-    a. User Experience (UX) principles
-    b. Learnability and efficiency in UX
-
-27. Write short notes on: [3+4]
-    a. Navigation patterns for mobile
-    b. Hamburger menu vs bottom navigation
-
-28. Write short notes on: [4+3]
-    a. Touch interaction design
-    b. Touch target sizing
-
-29. Write short notes on: [3+4]
-    a. Mobile form design
-    b. Form validation and error handling
-
-30. Write short notes on: [4+3]
-    a. Performance and usability
-    b. Perceived performance techniques
-
-31. Write short notes on: [3+4]
-    a. Web accessibility
-    b. Screen reader compatibility
-
-32. Write short notes on: [4+3]
-    a. Keyboard navigation
-    b. Color contrast in accessibility
-
-33. Write short notes on: [3+4]
-    a. Testing responsive designs
-    b. Browser and device testing
-
-34. Write short notes on: [4+3]
-    a. CSS frameworks for responsive design
-    b. Bootstrap vs Tailwind CSS
-
-35. Write short notes on: [3+4]
-    a. Container queries
-    b. Future trends in responsive design
+24. Write short notes on: [4+3]  
+    a. Mobile form design and input optimization  
+    b. Accessibility in responsive design

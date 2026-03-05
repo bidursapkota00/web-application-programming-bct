@@ -339,12 +339,14 @@ For MySQL - converts `%s` to `?`
 
 **Extra:**
 
-    execute()
+```text
+execute()
     Run single SQL statement
 
-    executescript()
+executescript()
     Run multiple SQL statements
     Required to run demo sql injection
+```
 
 ---
 
