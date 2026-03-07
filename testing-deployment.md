@@ -11,6 +11,7 @@
 3. [DevOps and CI/CD](#63-devops-and-cicd)
 4. [Progressive Web Apps](#64-progressive-web-apps)
 5. [Responsive Design and Usability](#65-responsive-design-and-usability)
+6. [Questions](#questions)
 
 ---
 
