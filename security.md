@@ -98,7 +98,7 @@ If an attacker enters `admin' -- ` as the username, the query becomes:
 SELECT * FROM users WHERE username = 'admin' -- ' AND password = 'password_input'
 ```
 
-The `--` is a SQL comment that ignores everything after it. The query now only checks for the username "admin" and completely bypasses the password check.
+> The `--` is a SQL comment that ignores everything after it. The query now only checks for the username "admin" and completely bypasses the password check.
 
 _Listing 5.2: SQL Injection attack via comment injection. The attacker-supplied `--` turns the password check into a comment, granting unauthorised access._
 
