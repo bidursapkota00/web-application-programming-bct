@@ -4,3 +4,4 @@ test*.md
 test*.js
 test*.html
 __pycache__
+.DS_Store
