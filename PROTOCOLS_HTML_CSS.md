@@ -13,7 +13,8 @@
 3. [1.3 Html basics: Syntax, tags, attributes, forms and inputs, tables, lists, multimedia, semantic HTML5 elements](#13-html-basics-syntax-tags-attributes-forms-and-inputs-tables-lists-multimedia-semantic-html5-elements)
 4. [1.4 CSS Basics: Selectors, Properties, Values, Box Model](#14-css-basics-selectors-properties-values-box-model)
 5. [1.5 CSS Framework: Bootstrap](#15-css-framework-bootstrap)
-6. [Lab: Portfolio Website](#lab-portfolio-website)
+6. [Tutorial: Flexbox, Grid, Media queries](#tutorial-flexbox-grid-media-queries)
+7. [Lab: Portfolio Website](#lab-portfolio-website)
 
 ## 1.1 Overview of Web Applications and Evolution of Web Architecture
 
@@ -668,6 +669,202 @@ Bootstrap uses a 12-column grid system. A `row` is a horizontal group of columns
 ```
 
 `col-12 col-md-4` means the element takes full width on small screens and 4/12 on medium and larger screens. Using `col` without a number distributes space equally among columns.
+
+---
+
+## Tutorial: Flexbox, Grid, Media queries
+
+### CSS Flexbox
+
+Flexbox is a one-dimensional layout model designed to distribute space and align items along a single axis (either a row or a column). Setting `display: flex` on a parent element turns it into a flex container, and its direct children automatically become flex items.
+
+```text
++-------------------------------------------------------+
+| Flex Container (display: flex)                        |
+|   Main Axis (flex-direction: row) ----------------->  |
+|   +------------+   +------------+   +------------+    |
+|   | Flex Item  |   | Flex Item  |   | Flex Item  |    |
+|   +------------+   +------------+   +------------+    |
+|   | Cross Axis (perpendicular)                        |
++---v---------------------------------------------------+
+```
+
+#### Flex Container Properties
+
+| Property          | Common Values                                                                       | Purpose                                                   |
+| :---------------- | :---------------------------------------------------------------------------------- | :-------------------------------------------------------- |
+| `display`         | `flex`, `inline-flex`                                                               | Enables a flex formatting context on the container        |
+| `flex-direction`  | `row` (default), `row-reverse`, `column`, `column-reverse`                          | Sets the direction of the main axis                       |
+| `justify-content` | `flex-start`, `flex-end`, `center`, `space-between`, `space-around`, `space-evenly` | Aligns items along the **main axis**                      |
+| `align-items`     | `stretch` (default), `flex-start`, `flex-end`, `center`, `baseline`                 | Aligns items along the **cross axis**                     |
+| `flex-wrap`       | `nowrap` (default), `wrap`, `wrap-reverse`                                          | Allows items to wrap onto multiple lines                  |
+| `gap`             | Length values (e.g., `16px`, `1rem 2rem`)                                           | Sets spacing between flex items (`row-gap`, `column-gap`) |
+
+#### Flex Item Properties
+
+| Property      | Common Values                                         | Purpose                                                    |
+| :------------ | :---------------------------------------------------- | :--------------------------------------------------------- |
+| `flex-grow`   | Number (default `0`)                                  | Defines how much an item grows to fill available space     |
+| `flex-shrink` | Number (default `1`)                                  | Defines how much an item shrinks when space is constrained |
+| `flex-basis`  | Length or `auto` (default `auto`)                     | Sets the initial size of an item before space distribution |
+| `flex`        | Shorthand (e.g., `1`, `1 1 250px`)                    | Combines `flex-grow`, `flex-shrink`, and `flex-basis`      |
+| `align-self`  | `auto`, `flex-start`, `center`, `flex-end`, `stretch` | Overrides the container's `align-items` for one item       |
+| `order`       | Integer (default `0`)                                 | Changes the visual display order without altering HTML     |
+
+#### Flexbox Example: Navigation Bar and Centred Hero
+
+```html
+<nav class="navbar">
+  <div class="brand">MySite</div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+```
+
+```css
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px 24px;
+  background-color: #1e293b;
+  color: #ffffff;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: #ffffff;
+  text-decoration: none;
+}
+```
+
+To centre an element both vertically and horizontally inside a container, Flexbox requires only three rules:
+
+```css
+.center-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+```
+
+### CSS Grid Layout
+
+CSS Grid is a two-dimensional layout model that controls rows and columns simultaneously. Setting `display: grid` on a parent creates a grid container, and its direct children become grid items.
+
+#### Grid Container and Item Properties
+
+| Property                | Example Value                                 | Purpose                                           |
+| :---------------------- | :-------------------------------------------- | :------------------------------------------------ |
+| `display`               | `grid`, `inline-grid`                         | Establishes a grid formatting context             |
+| `grid-template-columns` | `200px 1fr 2fr`, `repeat(3, 1fr)`             | Defines the number and width of columns           |
+| `grid-template-rows`    | `auto 1fr auto`                               | Defines the height of rows                        |
+| `gap`                   | `20px`, `16px 24px`                           | Sets spacing between grid rows and columns        |
+| `grid-template-areas`   | `"header header" "sidebar main"`              | Names grid regions for readable layout placement  |
+| `grid-column`           | `1 / 3`, `span 2`                             | Controls which columns an item spans              |
+| `grid-row`              | `1 / 3`, `span 2`                             | Controls which rows an item spans                 |
+| `justify-items`         | `start`, `end`, `center`, `stretch` (default) | Aligns items horizontally within their grid cells |
+| `align-items`           | `start`, `end`, `center`, `stretch` (default) | Aligns items vertically within their grid cells   |
+
+**The `fr`, `repeat()`, and `minmax()` Helpers:**
+
+- The `fr` unit represents a **fraction** of the available free space in the grid container (`1fr 2fr` gives the second column twice the remaining width of the first).
+- `repeat(3, 1fr)` creates three equal-width columns without repeating `1fr` three times.
+- `repeat(auto-fit, minmax(220px, 1fr))` automatically fits as many columns as possible where each column is at least `220px` wide and shares remaining space equally.
+
+#### Grid Example: Multi-Column Card Layout and Spanning
+
+```html
+<section class="card-grid">
+  <article class="card featured">Featured Project</article>
+  <article class="card">Project 2</article>
+  <article class="card">Project 3</article>
+  <article class="card">Project 4</article>
+</section>
+```
+
+```css
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  padding: 20px;
+  background-color: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+.featured {
+  grid-column: span 2;
+  background-color: #dbeafe;
+}
+```
+
+### CSS Media Queries
+
+Media queries apply CSS rules conditionally based on device or viewport properties, allowing a single HTML document to adapt to different screen sizes.
+
+**Viewport Meta Tag:** Always include the viewport `<meta>` tag inside `<head>` so mobile browsers report the actual device width instead of scaling down a desktop layout:
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+```
+
+**Syntax:**
+
+```css
+@media media-type and (media-feature) {
+  /* Styles applied when the condition matches */
+}
+```
+
+- **Media types:** `all` (default), `screen` (monitors, tablets, phones), `print` (print preview and printed pages).
+- **Common media features:** `min-width`, `max-width`, `orientation` (`portrait` or `landscape`), and `prefers-color-scheme` (`light` or `dark`).
+- **Logical operators:** `and` combines conditions (`screen and (min-width: 768px)`), `,` acts as logical OR, and `not` negates a query.
+
+#### Mobile-First vs Desktop-First Approach
+
+- **Mobile-first (recommended):** Write base styles for small screens first, then add complexity for larger screens using `min-width`. This keeps mobile styles lightweight and matches frameworks like Bootstrap.
+- **Desktop-first:** Write base styles for large screens first, then override them for smaller screens using `max-width`.
+
+```css
+/* Mobile-first: single column by default */
+.grid-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+/* Tablet (768px and above): two columns */
+@media screen and (min-width: 768px) {
+  .grid-layout {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop (992px and above): three columns */
+@media screen and (min-width: 992px) {
+  .grid-layout {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+```
 
 ---
 
