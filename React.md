@@ -6,14 +6,14 @@
 
 ## Table of Contents
 
-1. [2.3 Client-Side Applications](#23-client-side-applications)
-   1. [2.3.1 Introduction to React JS](#231-introduction-to-react-js)
-   2. [2.3.2 Traditional Multi-Page Apps vs SPAs](#232-traditional-multi-page-apps-vs-spas)
-   3. [2.3.3 React Components and Props](#233-react-components-and-props)
-   4. [2.3.4 State Management and Data Flow](#234-state-management-and-data-flow)
-   5. [2.3.5 Client-Side Routing (React Router)](#235-client-side-routing-react-router)
-   6. [2.3.6 Fetch API: Fetching, Displaying Data, Handling Errors and Loading States](#236-fetch-api-fetching-displaying-data-handling-errors-and-loading-states)
-   7. [2.3.7 React vs Angular vs Vue](#237-react-vs-angular-vs-vue)
+[2.3 Client-Side Applications](#23-client-side-applications)
+[2.3.1 Introduction to React JS](#231-introduction-to-react-js)
+[2.3.2 Traditional Multi-Page Apps vs SPAs](#232-traditional-multi-page-apps-vs-spas)
+[2.3.3 React Components and Props](#233-react-components-and-props)
+[2.3.4 State Management and Data Flow](#234-state-management-and-data-flow)
+[2.3.5 Client-Side Routing (React Router)](#235-client-side-routing-react-router)
+[2.3.6 Fetch API: Fetching, Displaying Data, Handling Errors and Loading States](#236-fetch-api-fetching-displaying-data-handling-errors-and-loading-states)
+[2.3.7 React vs Angular vs Vue](#237-react-vs-angular-vs-vue)
 
 ---
 

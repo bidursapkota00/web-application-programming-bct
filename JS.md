@@ -14,7 +14,10 @@
 4. [2.1.4 GUI Interactions (Basic Dynamic UI)](#214-gui-interactions-basic-dynamic-ui)
 5. [2.1.5 JavaScript Library: jQuery](#215-javascript-library-jquery)
 6. [2.2 Modern JavaScript (ES6+)](#22-modern-javascript-es6)
-7. [Lab: CRUD with JavaScript](#lab-crud-with-javascript)
+7. [2.2.1 Arrow Functions, Destructuring, Spread/Rest Operators](#221-arrow-functions-destructuring-spreadrest-operators)
+8. [2.2.2 Callbacks, Promises, Async/Await](#222-callbacks-promises-asyncawait)
+9. [2.2.3 Modules and Imports](#223-modules-and-imports)
+10. [Lab: CRUD with JavaScript](#lab-crud-with-javascript)
 
 ---
 
